@@ -3,7 +3,7 @@ package com.example.radioobserver.ui.components
 import com.example.radioobserver.core.radio.ui.RadioSessionUiStatus
 
 /**
- * PREMIUM UI/UX V2 (2026-10-23): pure, host-tested summary values for the Gözlem
+ * PREMIUM UI/UX V2 (2026-10-23): pure, host-tested summary values for the Observe
  * dashboard header strip. TRUTHFUL ONLY: the active-source count and live record
  * count come exclusively from the orchestrator's sanitized state; nothing here
  * starts/stops a session, requests permissions or fabricates activity.

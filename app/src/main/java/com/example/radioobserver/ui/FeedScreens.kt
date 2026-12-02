@@ -90,7 +90,7 @@ import com.example.radioobserver.ui.components.Spacing
 import com.example.radioobserver.ui.components.StatusPill
 
 /**
- * PREMIUM UI/UX V2 Gözlemler feed + live detail (post-roadmap, 2026-10-23).
+ * PREMIUM UI/UX V2 Observations feed + live detail (post-roadmap, 2026-10-23).
  * Defects fixed vs. the previous build: equally heavy rows with repeated anonymous
  * names → denser, breathable rows with a leading source icon, a deliberate hierarchy
  * (name first, meta second, time right-aligned) and a freshness PILL instead of a
@@ -136,11 +136,11 @@ fun ObservationsFeedScreen(
     // THE single shared boundary (LiveFilter.rowsFor) feeds ALL THREE views.
     val rows = LiveFilter.rowsFor(state, filter, criteria, searchQuery)
     // WORKSTREAM 04: favorites-only applies to the LISTE view ONLY — Radar and
-    // Zaman tüneli keep their unchanged membership and marker accounting.
+    // Timeline keep their unchanged membership and marker accounting.
     val displayRows = if (favoritesOnly) LiveFavorites.rowsFor(rows, favorites) else rows
     val advancedActive = LiveFilter.activeCriteriaCount(criteria, searchQuery) > 0
     // Non-persisted panel visibility; dies with the Activity like every other
-    // Gözlemler UI preference.
+    // Observations UI preference.
     var filterPanelOpen by remember { mutableStateOf(false) }
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -345,7 +345,7 @@ fun ObservationsFeedScreen(
                         state = state,
                         // QA 2026-10-23: the radar projection now honors the CURRENT
                         // source filter (previously hard-wired to ALL — inconsistent
-                        // with Liste/Zaman tüneli whenever Bluetooth/Wi-Fi was chosen).
+                        // with List/Timeline whenever Bluetooth/Wi-Fi was chosen).
                         // WORKSTREAM 02: the SAME advanced criteria + search feed it.
                         filter = filter,
                         criteria = criteria,
@@ -375,7 +375,7 @@ fun ObservationsFeedScreen(
 
 /**
  * One dense, breathable row: source icon, safe name, freshness pill and last-seen
- * time in a deliberate hierarchy. Repeated "Adı bilinmiyor" rows stay DISTINCT because
+ * time in a deliberate hierarchy. Repeated "Name unknown" rows stay DISTINCT because
  * each renders its own session-local rowId-driven identity (never invented names or
  * stable tracking ids). Long names wrap (maxLines 2) instead of clipping.
  */
@@ -569,7 +569,7 @@ private fun DetailContent(row: ObservationRowUi, userRules: List<UserSignatureRu
             }
             SectionHeader(stringResource(R.string.detail_section_source_time))
             CompactInfoRow(stringResource(R.string.detail_field_source), radioWord(row.radio))
-            // MICRO-POLISH: the label already says "Son görülme"; the VALUE is now
+            // MICRO-POLISH: the label already says "Last seen"; the VALUE is now
             // the bare authoritative clock time (no duplicated prefix).
             CompactInfoRow(stringResource(R.string.detail_field_last_seen), timeText(row.lastSeenAtEpochMs))
             CompactInfoRow(stringResource(R.string.detail_field_row_label), row.rowId)
@@ -685,7 +685,7 @@ private fun signalWord(bucket: SignalBucket): String = stringResource(
 
 @Composable
 private fun lastSeenText(epochMs: Long): String {
-    // Feed rows carry their own label ("Son görülme: HH:mm:ss") because the pill
+    // Feed rows carry their own label ("Last seen: HH:mm:ss") because the pill
     // column has no other caption. The pipeline epoch value is authoritative.
     return stringResource(R.string.last_seen_format, DetailTime.plainClockText(epochMs))
 }
@@ -1006,7 +1006,7 @@ private fun TimelineRow(entry: LiveViewProjection.TimelineEntry, onSelect: () ->
 
 /**
  * WORKSTREAM 02 — advanced filter panel + saved preset management, all inside the
- * existing Gözlemler tab (no new navigation destination). Purity contract: the panel
+ * existing Observations tab (no new navigation destination). Purity contract: the panel
  * edits a LOCAL DRAFT and commits ONLY on Uygula (explicit Apply/Reset actions);
  * applying a preset updates the applied state which resyncs this draft. Nothing
  * here dispatches sessions, permissions or History writes. The preset section
@@ -1105,7 +1105,7 @@ private fun FilterPanel(
                 }
             }
 
-            // Üretici ipucu: known/unknown toggle; hints are never identity proof.
+            // Manufacturer hint: known/unknown toggle; hints are never identity proof.
             FilterGroupLabel(stringResource(R.string.filter_category_manufacturer))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 FilterChip(
@@ -1132,7 +1132,7 @@ private fun FilterPanel(
                 )
             }
 
-            // Geçici metin arama: sanitized display names only; never persisted.
+            // Temporary text search: sanitized display names only; never persisted.
             OutlinedTextField(
                 value = draftQuery,
                 onValueChange = { draftQuery = it },
@@ -1168,7 +1168,7 @@ private fun FilterPanel(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.sm))
 
-            // Kayıtlı ön ayarlar: explicit user-managed only (never auto-saved).
+            // Saved presets: explicit user-managed only (never auto-saved).
             Text(
                 text = stringResource(R.string.filter_presets_title),
                 style = MaterialTheme.typography.titleSmall,

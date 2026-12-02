@@ -127,12 +127,12 @@ class MainActivity : ComponentActivity() {
     // screen's Start/Stop wiring is untouched. Dies with the Activity: recreation
     // returns to Home and renders only current sanitized state.
     // Post-roadmap UI iteration (2026-10-23): four-tab bottom navigation state
-    // (Gözlem, Gözlemler, Geçmiş, Ayarlar). PURE navigation: switching a tab changes
+    // (Observe, Observations, History, Settings). PURE navigation: switching a tab changes
     // NO session/permission/scanning state and never reopens a stale detail
     // (JVM-tested policy in AppNavigation). Dies with the Activity.
     private val currentScreen = mutableStateOf<AppDestination>(TabScreen(AppTab.OBSERVATION))
     private val feedFilter = mutableStateOf(FeedFilter.ALL)
-    // WORKSTREAM 01: selected live view (Liste/Radar/Zaman tüneli) — UI preference
+    // WORKSTREAM 01: selected live view (List/Radar/Timeline) — UI preference
     // ONLY; never persisted, dispatches nothing, dies with the Activity.
     private val feedView = mutableStateOf(LiveViewKind.LIST)
     // WORKSTREAM 03B: user-defined classification rules — UI state mirror of the
@@ -186,8 +186,8 @@ class MainActivity : ComponentActivity() {
     private val historyFilter = mutableStateOf(HistoryFilter.ALL)
 
     // DEBUG-only, hidden-by-default FieldDiag-04 visibility (post-roadmap policy):
-    // cold start ALWAYS hidden; seven taps on the version label in Ayarlar →
-    // Uygulama hakkında unlock the developer section; NOTHING is persisted, so
+    // cold start ALWAYS hidden; seven taps on the version label in Settings →
+    // About unlock the developer section; NOTHING is persisted, so
     // process recreation re-locks and re-hides automatically.
     private val diagGate = DeveloperDiagGate()
     private var diagVisible = mutableStateOf(false)
@@ -373,8 +373,8 @@ class MainActivity : ComponentActivity() {
                 )
             }
             // One deterministic back policy for every destination (JVM-tested):
-            // details return to their parent tab, non-primary tabs return to Gözlem,
-            // Gözlem hands Back to the system.
+            // details return to their parent tab, non-primary tabs return to Observe,
+            // Observe hands Back to the system.
             BackHandler(enabled = AppNavigation.handlesBack(destination)) {
                 AppNavigation.onBack(destination)?.let { currentScreen.value = it }
             }
@@ -531,7 +531,7 @@ class MainActivity : ComponentActivity() {
                         onFavoritesOnlyChange = { feedFavoritesOnly.value = it },
                     )
                     AppTab.HISTORY -> HistoryScreen(
-                        // Browsing surface only: preferences live in Ayarlar, driven
+                        // Browsing surface only: preferences live in Settings, driven
                         // by the SAME HistoryController state (single source of truth).
                         state = historyController.state.value,
                         filter = historyFilter.value,
@@ -552,7 +552,7 @@ class MainActivity : ComponentActivity() {
                         },
                         onOpenSettings = { currentScreen.value = TabScreen(AppTab.SETTINGS) },
                         onOpenReport = { currentScreen.value = AppDestination.ReportExport() },
-                        // WORKSTREAM 05: analytical groups live INSIDE the Geçmiş
+                        // WORKSTREAM 05: analytical groups live INSIDE the History
                         // area (no fifth tab). Opening dispatches NOTHING.
                         onOpenGroups = { currentScreen.value = AppDestination.SessionGroups() },
                     )

@@ -32,8 +32,8 @@ fun DesignSystemShowcase() {
                 modifier = Modifier.padding(Spacing.lg),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                Text("Kontrol paneli", style = MaterialTheme.typography.headlineSmall)
-                Text("Gözlem", style = MaterialTheme.typography.titleMedium)
+                Text("Control panel", style = MaterialTheme.typography.headlineSmall)
+                Text("Observe", style = MaterialTheme.typography.titleMedium)
 
                 // Surface hierarchy
                 Surface(
@@ -42,9 +42,9 @@ fun DesignSystemShowcase() {
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                        SectionHeader("Oturum", description = "Sınırlı süreli, ön planda")
+                        SectionHeader("Session", description = "Time-limited, foreground")
                         StatisticRow("Bluetooth", "Aktif")
-                        StatisticRow("Kayıt", "12")
+                        StatisticRow("Records", "12")
                     }
                 }
 
@@ -56,27 +56,27 @@ fun DesignSystemShowcase() {
                 }
 
                 // Status banners
-                StatusBanner("Hazır", PillKind.NEUTRAL, detail = "Oturum başlatılmadı.")
-                StatusBanner("Gözlem sürüyor", PillKind.ACTIVE, detail = "Kalan süre: 08:41")
-                StatusBanner("İzin gerekli", PillKind.ATTENTION, detail = "Yakındaki cihazlar izni verilmedi.")
-                StatusBanner("Hata", PillKind.ERROR, detail = "Oturum beklenmedik şekilde durdu.")
-                StatusBanner("Süre doldu", PillKind.WARNING, detail = "Oturum sınırlı süre sonunda kapandı.")
+                StatusBanner("Ready", PillKind.NEUTRAL, detail = "No session started.")
+                StatusBanner("Observing", PillKind.ACTIVE, detail = "Time left: 08:41")
+                StatusBanner("Permission required", PillKind.ATTENTION, detail = "Nearby devices permission not granted.")
+                StatusBanner("Error", PillKind.ERROR, detail = "The session stopped unexpectedly.")
+                StatusBanner("Time expired", PillKind.WARNING, detail = "The session ended at its time limit.")
 
                 // Action hierarchy
                 ActionRow {
-                    Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Başlat") }
-                    OutlinedButton(onClick = {}) { Text("Ayarlar") }
+                    Button(onClick = {}, modifier = Modifier.weight(1f)) { Text("Start") }
+                    OutlinedButton(onClick = {}) { Text("Settings") }
                 }
 
                 // Statistics
                 ActionRow {
-                    StatBlock("12", "Kayıt")
+                    StatBlock("12", "Records")
                     StatBlock("7", "Bluetooth")
                     StatBlock("5", "Wi-Fi")
                 }
                 Text("12", style = DeckNumerals.numeric)
 
-                EmptyState("Bu süzgeçle eşleşen kayıt yok.")
+                EmptyState("No records match this filter.")
             }
         }
     }
@@ -89,11 +89,11 @@ fun DesignSystemShowcase() {
 @Composable
 fun CompactRowPreviewSample() {
     val fresh = ObservationRowMapping.model(
-        isBluetooth = true, primaryText = "BLE-4C21", metadata = "Apple · bilinen üretici",
+        isBluetooth = true, primaryText = "BLE-4C21", metadata = "Apple · known manufacturer",
         isFresh = true, isCached = false, ageKnown = true, favorite = true, enabled = true,
     )
     val stale = ObservationRowMapping.model(
-        isBluetooth = false, primaryText = null, metadata = "Önbellek sonucu",
+        isBluetooth = false, primaryText = null, metadata = "Cached result",
         isFresh = true, isCached = true, ageKnown = true, favorite = false, enabled = false,
     )
     RadioObserverTheme {
@@ -111,9 +111,9 @@ fun StateSurfacePreviewSample() {
     RadioObserverTheme {
         Surface {
             Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                StateSurface(model = StateSurfaces.empty("Bu görünümde kayıt yok."))
-                StateSurface(model = StateSurfaces.permissionRequired("Tarama için izin gerekli.", "İzin ver"))
-                StateSurface(model = StateSurfaces.error("Okuma başarısız.", "Tekrar dene"))
+                StateSurface(model = StateSurfaces.empty("No records in this view."))
+                StateSurface(model = StateSurfaces.permissionRequired("Permission is required to scan.", "Grant permission"))
+                StateSurface(model = StateSurfaces.error("Read failed.", "Try again"))
                 StateSurface(model = StateSurfaces.loading())
             }
         }
@@ -124,10 +124,10 @@ fun StateSurfacePreviewSample() {
 fun ConfirmDialogPreviewSample() {
     RadioObserverTheme {
         ConfirmActionDialog(
-            title = "Kaydı sil",
-            explanation = "Bu kayıt kalıcı olarak silinecek. Geri alınamaz.",
+            title = "Delete record",
+            explanation = "This record will be permanently deleted. This cannot be undone.",
             confirmLabel = "Sil",
-            cancelLabel = "Vazgeç",
+            cancelLabel = "Cancel",
             onConfirm = {}, onCancel = {}, onDismissRequest = {},
             destructive = true,
         )

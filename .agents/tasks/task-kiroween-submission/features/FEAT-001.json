@@ -1,0 +1,23 @@
+{
+ "id": "FEAT-001",
+ "type": "feat",
+ "description": "Localization, README, release workflow, verification (see prompt)",
+ "status": "completed",
+ "steps": [
+  "Move Turkish strings.xml to values-tr, write English default values/strings.xml with same keys",
+  "Replace hardcoded Turkish in Kotlin with stringResource or injected resolvers (core/radio is pure JVM: keep pure; translate to English or keys, update tests)",
+  "Rewrite README.md",
+  "Add .github/workflows/release.yml",
+  "Run gradle test and assembleDebug"
+ ],
+ "acceptance_criteria": [
+  "grep for Turkish characters in app/src/main/java and core main finds none",
+  "./gradlew test and assembleDebug pass"
+ ],
+ "verification": [
+  "./gradlew test",
+  "./gradlew assembleDebug"
+ ],
+ "blocked_reason": null,
+ "findings": "Verified with JDK 17 + Android SDK 35 installed under /projects/sandbox/.tools (outside repo; needs ANDROID_USER_HOME/GRADLE_USER_HOME redirected because HOME is read-only). ./gradlew test assembleDebug passed; APK at app/build/outputs/apk/debug/app-debug.apk. Most Turkish text was already in comments; real literals were HistoryAgeFormat (now returns locale-neutral buckets, rendered via plurals), FieldDiagnosticsPanel, DesignSystemShowcase. Turkish test fixtures in core tests kept intentionally (unicode/fold tests). README disclosure states only localization, README and workflow are new; SAF export, modularization and tests pre-date the branch."
+}

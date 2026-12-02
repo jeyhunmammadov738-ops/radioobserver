@@ -7,7 +7,7 @@ import com.example.radioobserver.core.radio.signal.SignalBucket
 
 /**
  * WORKSTREAM 01 (2026-10-23, developer-approved): pure Kotlin/JVM projections for the
- * three switchable live-observation views (Liste / Radar / Zaman tüneli).
+ * three switchable live-observation views (List / Radar / Timeline).
  *
  * Contracts — identical to [ObservationFeedProjection]:
  *  - Input is ONLY the CURRENT sanitized [ObservationUiState]. There is NO second
@@ -26,7 +26,7 @@ import com.example.radioobserver.core.radio.signal.SignalBucket
  *    last-seen wall clock ONLY — the model has no first-seen field and none is
  *    invented. STALE cached Wi-Fi keeps its honest provenance in every view.
  */
-/** Which live presentation is selected (Liste / Radar / Zaman tüneli). A UI
+/** Which live presentation is selected (List / Radar / Timeline). A UI
  * preference only — never persisted, dispatches nothing. */
 enum class LiveViewKind { LIST, RADAR, TIMELINE }
 
