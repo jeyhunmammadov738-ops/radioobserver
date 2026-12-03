@@ -171,8 +171,8 @@ fun SessionGroupsScreen(
                                     onClick = { renameTarget = group.id },
                                     modifier = Modifier.heightIn(min = 48.dp),
                                 ) { Text(stringResource(R.string.group_rename)) }
-                                // Yıkıcı eylem görsel olarak ayrı ve hata renginde;
-                                // onay diyaloğu zorunlu kalmaya devam ediyor.
+                                // Destructive action is visually separate and in the error color;
+                                // the confirmation dialog remains mandatory.
                                 TextButton(
                                     onClick = { deleteTarget = group.id },
                                     modifier = Modifier

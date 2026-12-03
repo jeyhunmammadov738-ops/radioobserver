@@ -5,7 +5,7 @@ package com.example.radioobserver.diag
  * policy for the DEBUG-only, hidden-by-default FieldDiag-04 visibility.
  *
  * - Cold start: diagnostics are ALWAYS hidden (a new instance starts locked+hidden).
- * - Unlock: seven taps on the version label in Ayarlar → Uygulama hakkında.
+ * - Unlock: seven taps on the version label in Settings → About.
  * - Visibility: the panel shows ONLY when the build is debuggable AND the developer
  *   section is unlocked AND the user explicitly turned it on.
  * - NOTHING is persisted: process recreation re-locks and re-hides; the diagnostic

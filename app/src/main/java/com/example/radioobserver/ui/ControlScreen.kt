@@ -57,7 +57,7 @@ import com.example.radioobserver.ui.components.Spacing
 import com.example.radioobserver.ui.components.StatusPill
 
 /**
- * PREMIUM UI/UX V2 Gözlem dashboard (post-roadmap, developer-approved 2026-10-23).
+ * PREMIUM UI/UX V2 Observe dashboard (post-roadmap, developer-approved 2026-10-23).
  * Screen defects fixed vs. the previous build (developer's dark-mode screenshots):
  * two repetitive grey cards with oversized copy and weak status priority → compact
  * tonal source cards with icons, a STATUS PILL first-class hierarchy, one-line

@@ -3,7 +3,7 @@ package com.example.radioobserver.navigation
 /**
  * Post-roadmap UI iteration (developer-approved, 2026-10-23): PURE, host-testable
  * navigation policy for the four-tab Material 3 bottom bar
- * (Gözlem, Gözlemler, Geçmiş, Ayarlar). No android.* imports — MainActivity applies
+ * (Observe, Observations, History, Settings). No android.* imports — MainActivity applies
  * these transitions to its own Compose state; the policy itself is JVM-tested.
  *
  * SAFETY INVARIANT (JVM-tested): a tab switch NEVER produces a detail destination,
@@ -21,13 +21,13 @@ sealed interface AppDestination {
 
     /**
      * WORKSTREAM 03B: classification-catalog management screen, owned by the
-     * Ayarlar tab. Pure management destination — opening it dispatches nothing
+     * Settings tab. Pure management destination — opening it dispatches nothing
      * (no scan/permission/session effect) and it never reopens stale details.
      */
     data class SignatureCatalog(override val tab: AppTab = AppTab.SETTINGS) : AppDestination
 
     /**
-     * WORKSTREAM 05: named analytical group screens, owned by the Geçmiş tab.
+     * WORKSTREAM 05: named analytical group screens, owned by the History tab.
      * PURE management destinations — opening any of them dispatches NOTHING
      * (no scan/permission/session/recording action) and never saves live
      * observations. Groups are analytical selections of ALREADY-SAVED records.
@@ -60,14 +60,14 @@ object AppNavigation {
 
     /**
      * Back policy: a detail returns to its parent TAB (not to a stale feed state);
-     * a non-primary tab returns to Gözlem; Gözlem hands Back to the system
+     * a non-primary tab returns to Observe; Observe hands Back to the system
      * (returns null — the app exits per the default Activity behavior).
      */
     fun onBack(current: AppDestination): AppDestination? = when {
         current is AppDestination.ObservationDetail -> AppDestination.TabScreen(AppTab.FEED)
         current is AppDestination.HistoryDetail -> AppDestination.TabScreen(AppTab.HISTORY)
         current is AppDestination.SignatureCatalog -> AppDestination.TabScreen(AppTab.SETTINGS)
-        // WORKSTREAM 05: group screens walk back within the Geçmiş area.
+        // WORKSTREAM 05: group screens walk back within the History area.
         current is AppDestination.SessionGroups -> AppDestination.TabScreen(AppTab.HISTORY)
         current is AppDestination.SessionGroupDetail -> AppDestination.SessionGroups()
         current is AppDestination.SessionGroupCompare -> AppDestination.SessionGroups()

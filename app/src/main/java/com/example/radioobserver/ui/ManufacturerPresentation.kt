@@ -31,7 +31,7 @@ object ManufacturerPresentation {
     fun isLocallyAdministeredFallback(hint: String?): Boolean = hint == FALLBACK_LOCAL
 
     /**
-     * Display value for the manufacturer field: the localized "Üretici belirlenemedi"
+     * Display value for the manufacturer field: the localized "Manufacturer could not be determined"
      * for sentinels, the original hint otherwise. The Turkish text itself comes from
      * resources in the composable layer — this function only decides WHICH path.
      */

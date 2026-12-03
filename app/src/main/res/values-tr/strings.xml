@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Radio Observer — Turkish translation (values-tr); English is the default in values/strings.xml. Phase 3.5 control screen.
+  Keys mirror the 3.1 UiCopyKey inventory (docs/phase3-ux-spec.md section 5) plus the
+  status/issue label table. Honesty rules are mandatory: no identity/tracking/distance
+  claims; passive Wi-Fi is never described as an active scan; an empty feed never
+  proves absence of nearby radios.
+-->
+<resources>
+    <!-- 3.1 named copy keys -->
+    <string name="ble_start_button">Bluetooth gözlemini başlat</string>
+    <string name="ble_stop_button">Bluetooth gözlemini durdur</string>
+    <string name="wifi_start_button">Kullanılabilir Wi-Fi sonuçlarını gözle</string>
+    <string name="wifi_stop_button">Wi-Fi gözlemini durdur</string>
+    <string name="wifi_passive_note">Wi-Fi sonuçları sistemden gelir; eski veya eksik olabilir. Bu uygulama Wi-Fi taraması başlatmaz.</string>
+    <string name="precise_location_rationale">Android, bu tarama sonuçları için hassas konum izni gerektirir. Coğrafi konumunuzu göstermiyor ve sonuçları yüklemiyoruz.</string>
+    <string name="approximate_only_hint">Yaklaşık konum açık, ancak bu gözlem özelliği hassas erişim gerektirir. Seçiminizi ayarlardan değiştirebilirsiniz.</string>
+    <string name="empty_feed_note">Bu oturumda gösterilecek gözlem yok. Bu, yakında cihaz olmadığını kanıtlamaz.</string>
+    <string name="background_stop_note">Gözlem, aktif ekrandan ayrıldığınızda durur. Kendiliğinden yeniden başlamaz.</string>
+    <string name="privacy_body">Canlı gözlemler yüklenmez veya paylaşılmaz; varsayılan olarak bellekte tutulur ve oturum bittiğinde silinir. İsteğe bağlı Geçmiş kaydı açarsanız, gelecekteki gözlemlerin özetleri yalnızca bu cihazda, uygulamaya özel bir dosyada saklanır: hiçbir yere yüklenmez, yedeklenmez veya paylaşılmaz ve siz istediğinizde silebilirsiniz.</string>
+
+    <!-- Post-roadmap professional UI iteration (2026-10-23): four-tab navigation -->
+    <string name="tab_observation">Gözlem</string>
+    <string name="tab_feed">Gözlemler</string>
+    <string name="tab_history">Geçmiş</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="dashboard_subtitle">Canlı gözlem panosu</string>
+    <string name="info_section_title">Bilgi ve gizlilik</string>
+    <string name="info_section_expand">Bilgiyi göster</string>
+    <string name="info_section_collapse">Bilgiyi gizle</string>
+    <string name="info_section_expand_a11y">Bilgi ve gizlilik bölümünü aç</string>
+    <string name="info_section_collapse_a11y">Bilgi ve gizlilik bölümünü kapat</string>
+
+    <!-- Ayarlar (single source of truth for history + privacy preferences) -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_history_section">Veri ve Geçmiş</string>
+    <string name="settings_privacy_section">Gizlilik</string>
+    <string name="settings_about_section">Hakkında</string>
+    <string name="settings_clear_history_entry">Kayıtlı geçmişin tamamını sil</string>
+    <string name="app_version_format">Sürüm %1$s</string>
+    <string name="app_version_a11y">Sürüm etiketi</string>
+    <string name="history_open_settings">Ayarlar\'ı aç</string>
+
+    <!-- DEBUG-only developer diagnostics access (hidden by default) -->
+    <string name="diag_section_title">Geliştirici (yalnızca hata ayıklama sürümü)</string>
+    <string name="diag_show">Tanılamayı göster</string>
+    <string name="diag_hide">Tanılamayı gizle</string>
+    <string name="diag_toggle_a11y">Tanılama panelini göster veya gizle</string>
+    <string name="diag_hint">Bu bölüm yalnızca hata ayıklama sürümünde görünür. Tanılama verileri bellekte tutulur; diske yazılmaz, yüklenmez ve geçmişe karışmaz.</string>
+
+    <string name="diag_panel_expanded">Tanılama ▾</string>
+    <string name="diag_panel_collapsed_format">Tanılama ▸ (%1$s)</string>
+    <string name="diag_panel_banner_format">%1$s — DEBUG ONLY — gözlem sonucu değildir</string>
+    <string name="diag_panel_lifecycle_format">Yaşam döngüsü: ön plan uygunluğu (orkestratör)=%1$s | kaynak=%2$s</string>
+    <string name="diag_panel_source_unknown">bilinmiyor</string>
+
+    <!-- Workstream 01 (2026-10-23): canli gorunumler (Liste / Radar / Zaman tuneli) -->
+    <string name="feed_group_source">Kaynak</string>
+    <string name="feed_group_filters">Süzgeçler</string>
+    <string name="view_label">Görünüm</string>
+    <string name="view_list">Liste</string>
+    <string name="view_radar">Radar</string>
+    <string name="view_timeline">Zaman tüneli</string>
+    <string name="radar_honesty_note">Şematik sinyal görünümü — yön veya mesafe göstermez.</string>
+    <string name="radar_legend_rings">İçten dışa halkalar: Çok yakın, Yakın, Uzak, Sinyal bilgisi yok</string>
+    <string name="radar_legend_style">Dolu nokta: güncel kaynak. Boş (çerçeveli) nokta: önbellekten geldiği için Eski.</string>
+    <string name="radar_legend_center">Merkez bir konum veya cihaz değildir; yalnızca şemanın ortasıdır.</string>
+    <plurals name="radar_overflow_note">
+        <item quantity="one">%1$d kaynak daha var; şema sınırlı olduğu için listede gösteriliyor.</item>
+        <item quantity="other">%1$d kaynak daha var; şema sınırlı olduğu için listede gösteriliyor.</item>
+    </plurals>
+    <string name="radar_all_unknown_note">Hiçbir kaynağın sinyal kategorisi bilinmiyor; halkalar bir yakınlık anlamı taşımaz.</string>
+    <string name="filters_button">Filtreler</string>
+    <string name="filters_active_badge_format">Filtreler (%1$d)</string>
+    <string name="filter_panel_title">Gelişmiş süzgeçler</string>
+    <string name="filter_summary_unrestricted">Tüm kayıtlar gösteriliyor</string>
+    <plurals name="filter_summary_count">
+        <item quantity="one">%1$d kriter etkin</item>
+        <item quantity="other">%1$d kriter etkin</item>
+    </plurals>
+    <string name="filter_category_signal">Sinyal kategorisi</string>
+    <string name="filter_category_freshness">Tazelik</string>
+    <string name="filter_category_manufacturer">Üretici ipucu</string>
+    <string name="filter_manufacturer_known">Bilinen üretici</string>
+    <string name="filter_manufacturer_unknown">Bilinmeyen üretici</string>
+    <string name="filter_search_label">Ara (geçici)</string>
+    <string name="filter_search_note">Arama yalnızca görünür adlarda yapılır; kayıtlı ön ayarlara saklanmaz.</string>
+    <string name="filter_apply">Uygula</string>
+    <string name="filter_reset">Sıfırla</string>
+    <plurals name="filter_result_count">
+        <item quantity="one">%1$d / %2$d kayıt gösteriliyor</item>
+        <item quantity="other">%1$d / %2$d kayıt gösteriliyor</item>
+    </plurals>
+    <string name="filter_no_matches">Seçili süzgeçlerle eşleşen kayıt yok. Bu, yakında cihaz olmadığını kanıtlamaz; süzgeçleri gevşetmeyi dene.</string>
+    <string name="filter_presets_title">Kayıtlı ön ayarlar</string>
+    <string name="filter_presets_empty">Henüz kayıtlı ön ayar yok.</string>
+    <string name="filter_preset_save">Ön ayar olarak kaydet</string>
+    <string name="filter_preset_apply">Uygula</string>
+    <string name="filter_preset_rename">Yeniden adlandır</string>
+    <string name="filter_preset_delete">Sil</string>
+    <string name="filter_preset_delete_title">Ön ayarı sil</string>
+    <string name="filter_preset_delete_confirm">“%1$s” ön ayarı silinsin mi?</string>
+    <string name="filter_preset_save_title">Ön ayarı kaydet</string>
+    <string name="filter_preset_rename_title">Ön ayarı yeniden adlandır</string>
+    <string name="filter_preset_name_label">Ön ayar adı</string>
+    <!-- WORKSTREAM 03B: user classification catalog management -->
+    <string name="signature_catalog_title">Sınıflandırma kataloğu</string>
+    <!-- WORKSTREAM 04: favorites, record-bound annotations, in-app session alerts -->
+    <string name="live_favorite_toggle_a11y">Canlı favori işaretini değiştir</string>
+    <string name="live_favorite_star_on">★</string>
+    <string name="live_favorite_star_off">☆</string>
+    <string name="live_favorites_only">Yalnız favoriler</string>
+    <string name="live_favorites_note">Canlı favoriler yalnızca geçerli oturumda tutulur.</string>
+    <string name="live_favorites_empty">Bu oturumda favori işaretli gözlem yok.</string>
+    <string name="history_favorites_only">Favoriler</string>
+    <string name="history_favorite_toggle_a11y">Kayıt favori işaretini değiştir</string>
+    <string name="history_annotation_section">Kayıt ek açıklaması</string>
+    <string name="history_annotation_label">Etiket (isteğe bağlı, en fazla 40 karakter)</string>
+    <string name="history_annotation_note">Not (isteğe bağlı, en fazla 200 karakter)</string>
+    <string name="history_annotation_favorite">Favori</string>
+    <string name="history_annotation_save">Kaydet</string>
+    <string name="history_annotation_edit">Ek açıklamayı düzenle</string>
+    <string name="history_annotation_remove">Ek açıklamayı sil</string>
+    <string name="history_annotation_privacy_note">Geçmiş etiketleri yalnızca seçilen kayda aittir; aynı cihazı daha sonra otomatik tanımaz.</string>
+    <string name="history_annotation_too_long">Etiket en fazla 40, not en fazla 200 karakter olabilir.</string>
+    <string name="history_annotation_none">Bu kayıt için ek açıklama yok.</string>
+    <!-- WORKSTREAM 05: named analytical groups + local analytics -->
+    <string name="group_entry_button">Analiz grupları</string>
+    <string name="group_list_title">Analiz grupları</string>
+    <string name="group_list_subtitle">Analiz grupları, kayıtlı Geçmiş kayıtlarının kullanıcı tarafından oluşturulan analitik seçimleridir; tarama oturumu değildir.</string>
+    <string name="group_create_button">Yeni analiz grubu</string>
+    <string name="group_name_hint">Grup adı (en fazla 40 karakter)</string>
+    <string name="group_create_confirm">Oluştur</string>
+    <string name="group_rename">Yeniden adlandır</string>
+    <string name="group_delete">Grubu sil</string>
+    <string name="group_delete_a11y">Grubu ve üyelik listesini sil</string>
+    <string name="group_delete_confirm_body_named">“%1$s” grubu silinecek. Gruptaki kayıtlar Geçmiş\'te kalır; yalnız grup tanımı kaldırılır.</string>
+    <string name="group_delete_confirm_title">Analiz grubu silinsin mi?</string>
+    <string name="group_delete_confirm_body">Bu yalnızca grup meta verisini siler; Geçmiş kayıtları yerinde kalır.</string>
+    <string name="group_delete_confirm_yes">Sil</string>
+    <string name="group_cancel">Vazgeç</string>
+    <string name="group_empty">Henüz analiz grubu yok.</string>
+    <string name="group_limit_reached">En fazla 50 analiz grubu oluşturulabilir.</string>
+    <string name="group_name_blank">Grup adı boş olamaz.</string>
+    <string name="group_dropped_notice">Bazı grup kayıtları bozuk olduğu için yoksayıldı.</string>
+    <string name="group_member_count_format">Kayıt sayısı: %1$d</string>
+    <string name="group_compare">İki grubu karşılaştır</string>
+    <string name="group_compare_title">Grup karşılaştırması</string>
+    <string name="group_compare_need_two">Karşılaştırma için en az iki geçerli grup gerekir.</string>
+    <string name="group_compare_pick_left">Birinci grup</string>
+    <string name="group_compare_pick_right">İkinci grup</string>
+    <string name="group_detail_title">Analiz grubu</string>
+    <string name="group_stats_records">Kayıtlı gözlem kaydı sayısı</string>
+    <string name="group_stats_ble">Bluetooth kaydı</string>
+    <string name="group_stats_wifi">Wi-Fi kaydı</string>
+    <string name="group_stats_source">Kaynak dağılımı</string>
+    <string name="group_stats_signal">Sinyal kategorisi dağılımı</string>
+    <string name="group_stats_freshness">Tazelik dağılımı (kayıt anındaki kaynak durumu)</string>
+    <string name="group_stats_manufacturer">Üretici ipucu bilinen / bilinmeyen</string>
+    <string name="group_stats_coverage">Zaman kapsamı (gözlem alım damgaları)</string>
+    <string name="group_stats_time_buckets">Zaman aralıklarına göre kayıt sayısı</string>
+    <string name="group_stats_invalid_times_format">Geçersiz damga yüzünden hariç tutulan kayıt: %1$d</string>
+    <string name="group_stats_unknown">Bilinmiyor</string>
+    <string name="group_stats_honesty">Kayıt sayıları fiziksel cihaz sayısı değildir; iki kayıt aynı cihazdan gelmiş olabilir.</string>
+    <string name="group_members">Grup kayıtları</string>
+    <string name="group_add_record">Kayıt ekle</string>
+    <string name="group_add_record_hint">Kayıtlı Geçmiş kayıtlarından seçim yapın.</string>
+    <!-- WORKSTREAM 06: local reporting and explicit export -->
+    <string name="report_open">Rapor oluştur / Dışa aktar</string>
+    <string name="report_title">Rapor oluştur / Dışa aktar</string>
+    <string name="report_scope_group">Seçili grup</string>
+    <string name="report_scope_compare">İki grubu karşılaştır</string>
+    <string name="report_scope_all">Tüm kayıtlı Geçmiş</string>
+    <string name="report_scope_all_confirm">Tüm kayıtlı Geçmiş dışa aktarılacak. Dosya cihaz dışına taşınırsa içeriğin denetimi sizin elinizde olur. Devam edilsin mi?</string>
+    <string name="report_format_csv">CSV</string>
+    <string name="report_format_json">JSON</string>
+    <string name="report_include_names">Kayıtlı ağ adlarını ekle (SSID)</string>
+    <string name="report_include_annotations">Kendi etiket ve notlarımı ekle</string>
+    <string name="report_names_note">Ağ adları yalnızca ayrı onay verilerek kaydedilmişse bulunur; aksi durumda bilinmeyen olarak yazılır.</string>
+    <string name="report_privacy_note">Ham MAC/BSSID, reklam verisi, parmak izi ve gizli tanı kayıtları hiçbir zaman dışa aktarılmaz. Kayıt sayısı fiziksel cihaz sayısı değildir.</string>
+    <string name="report_external_note">Dosya sistem seçicisiyle kaydedilir. Uygulama dışında paylaşılan kopyanın denetimi hedef uygulamaya aittir.</string>
+    <string name="report_step_scope">1 · Kapsam</string>
+    <string name="report_step_format">2 · Biçim</string>
+    <string name="report_step_fields">3 · Gizli alanlar</string>
+    <string name="report_step_save">4 · Kaydet</string>
+    <string name="report_count_of_total">Seçili kayıt: %1$d / %2$d</string>
+    <string name="report_privacy_excluded">SSID, etiket ve notlar DAHİL DEĞİL</string>
+    <string name="report_privacy_included">Gizli alanlar dahil edilecek</string>
+    <string name="report_save">Kaydet</string>
+    <string name="report_saved">Rapor kaydedildi. Kayıt sayısı: %1$d</string>
+    <string name="report_cancelled">İptal edildi; hiçbir veri değişmedi.</string>
+    <string name="report_failed">Rapor oluşturulamadı veya yazılamadı. Geçerli bir hedef seçip yeniden deneyin.</string>
+    <string name="report_empty_scope">Bu kapsamda dışa aktarılacak kayıt yok.</string>
+    <string name="report_pick_groups">Karşılaştırma için iki grup seçin.</string>
+    <string name="report_group_a">Sol grup</string>
+    <string name="report_group_b">Sağ grup</string>
+    <string name="group_no_available_records">Eklenebilecek başka kayıt yok.</string>
+    <string name="group_remove_record">Çıkar</string>
+    <string name="group_members_empty">Bu grubun kaydı yok (kayıtlar silinmiş olabilir).</string>
+    <string name="group_member_open_detail">Ayrıntılar</string>
+    <string name="group_record_label_format">%1$s · %2$s</string>
+    <string name="group_date_format">yyyy-MM-dd HH:mm</string>
+
+    <!-- UX-01 shared design-system strings -->
+    <string name="ux_freshness_fresh">Taze</string>
+    <string name="ux_freshness_stale">Eski</string>
+    <string name="ux_freshness_unknown">Bilinmiyor</string>
+    <string name="ux_state_empty_title">Kayıt yok</string>
+    <string name="ux_state_no_session_title">Oturum yok</string>
+    <string name="ux_state_permission_title">İzin gerekli</string>
+    <string name="ux_state_unavailable_title">Kullanılamıyor</string>
+    <string name="ux_state_error_title">Sorun oluştu</string>
+    <string name="ux_state_loading_title">Yükleniyor</string>
+    <string name="history_row_has_note">Not</string>
+    <string name="groups_title">Analiz grupları</string>
+    <string name="catalog_title">Sınıflandırma kataloğu</string>
+    <string name="shell_back">Geri</string>
+        <string name="alerts_title">Oturum uyarıları</string>
+    <string name="alerts_enable">Uyarıları etkinleştir</string>
+    <string name="alerts_enable_a11y">Oturum uyarılarını etkinleştir veya devre dışı bırak</string>
+    <string name="alerts_explanation">Uyarılar yalnızca uygulama ön plandayken ve gözlem oturumu etkin olduğunda çalışır.</string>
+    <string name="alerts_privacy_note">Uyarılar cihaz kimliği içermez; oturum bitince silinir ve hiçbir yerde saklanmaz.</string>
+    <string name="alerts_group_source">Kaynak</string>
+    <string name="alerts_group_signal">Sinyal kategorisi</string>
+    <string name="alerts_group_manufacturer">Üretici bilgisi</string>
+    <string name="alerts_triggers_toggle_format">Tetikleyiciler: seçili %1$d</string>
+    <string name="alerts_no_session">Etkin oturum yok; uyarılar bekletilir.</string>
+    <string name="alerts_empty">Henüz uyarı yok.</string>
+    <string name="alert_dismiss">Kapat</string>
+    <string name="alert_dismiss_all">Tümünü kapat</string>
+    <string name="alert_trigger_new_fresh_ble">Yeni taze Bluetooth gözlemi</string>
+    <string name="alert_trigger_new_fresh_wifi">Yeni taze Wi-Fi gözlemi</string>
+    <string name="alert_trigger_signal_immediate">Anında sinyal kategorisi</string>
+    <string name="alert_trigger_signal_near">Yakın sinyal kategorisi</string>
+    <string name="alert_trigger_signal_far">Uzak sinyal kategorisi</string>
+    <string name="alert_trigger_manufacturer_known">Bilinen üretici ipucu</string>
+    <string name="alert_trigger_manufacturer_unknown">Bilinmeyen üretici ipucu</string>
+    <string name="alert_radio_ble">Bluetooth</string>
+    <string name="alert_radio_wifi">Wi-Fi</string>
+    <string name="alert_item_format">%1$s · %2$s</string>
+    <string name="alert_item_dismiss_a11y">Uyarıyı kapat</string>
+    <string name="signature_detail_user_section">Kullanıcı tanımlı öneriler</string>
+    <string name="signature_catalog_open">Sınıflandırma kataloğunu yönet</string>
+    <string name="signature_catalog_subtitle">Yerleşik kurallar salt okunurdur; kendi kategorik ipucu kurallarını oluşturabilirsin.</string>
+    <string name="signature_catalog_identity_caution">Aygıt türü ipuçları kesin cihaz kimliği değildir.</string>
+    <string name="signature_catalog_builtin_section">Yerleşik kurallar (salt okunur)</string>
+    <string name="signature_catalog_user_section">Kullanıcı tanımlı kurallar</string>
+    <string name="signature_catalog_builtin_badge">Yerleşik</string>
+    <string name="signature_catalog_user_badge">Kullanıcı tanımlı</string>
+    <string name="signature_catalog_rule_format">Kural: %1$s (katalog %2$s)</string>
+    <string name="signature_catalog_selector_format">Eşleşme: %1$s</string>
+    <string name="signature_catalog_selector_radio_ble">Bluetooth kaynağı</string>
+    <string name="signature_catalog_selector_radio_wifi">Wi-Fi kaynağı</string>
+    <string name="signature_catalog_selector_radio_any">Herhangi bir kaynak</string>
+    <string name="signature_catalog_selector_token_any">herhangi bir tür ipucu</string>
+    <string name="signature_catalog_selector_conf_any">herhangi bir biçim güveni</string>
+    <string name="signature_catalog_create">Yeni kural</string>
+    <string name="signature_catalog_edit">Düzenle</string>
+    <string name="signature_catalog_delete">Sil</string>
+    <string name="signature_catalog_delete_confirm_title">Kuralı sil?</string>
+    <string name="signature_catalog_delete_confirm_text">"%1$s" kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="signature_catalog_empty">Henüz kullanıcı kuralı yok. Bunlar yalnızca kategorik, doğrulanmamış ipuçlardır.</string>
+    <string name="signature_catalog_count_format">Kendi girişleriniz: %1$d / %2$d</string>
+    <string name="signature_catalog_limit_reached">Kural sınırına ulaşıldı (en fazla %1$d).</string>
+    <string name="signature_catalog_invalid_title">Başlık boş olamaz ve en fazla 40 karakter olabilir.</string>
+    <string name="signature_catalog_dialog_title_create">Yeni kural oluştur</string>
+    <string name="signature_catalog_dialog_title_edit">Kuralı düzenle</string>
+    <string name="signature_catalog_field_title">Yönetim başlığı (yalnızca görüntüleme)</string>
+    <string name="signature_catalog_field_radio">Kaynak</string>
+    <string name="signature_catalog_field_token">Tür ipucu</string>
+    <string name="signature_catalog_field_confidence">Biçim güveni</string>
+    <string name="signature_catalog_field_category">Aile kategorisi</string>
+    <string name="signature_catalog_save">Kaydet</string>
+    <string name="signature_catalog_cancel">İptal</string>
+    <string name="signature_catalog_enabled_a11y">Kuralı etkinleştir veya devre dışı bırak</string>
+    <string name="signature_catalog_unverified_note">Kullanıcı tanımlı ipucu — doğrulanmamış</string>
+    <string name="signature_catalog_why_note">Neden eşleşti: seçtiğin kategorik koşullar (kaynak, tür ipucu, biçim güveni) bu gözlemin sterilize alanlarıyla örtüşüyor. Kural cihaz adı, MAC/BSSID veya konum ile eşleşmez.</string>
+    <!-- WORKSTREAM 03A: signature classification hints (family hints only, never identity) -->
+    <string name="signature_row_hint_format">Olası tür: %1$s</string>
+    <string name="signature_category_access_point">Wi-Fi erişim noktası</string>
+    <string name="signature_category_ibeacon_family">iBeacon ailesi (genel beacon)</string>
+    <string name="signature_category_find_my_family">Find My düzenine uyan aygıt ailesi</string>
+    <string name="signature_status_supported">biçim doğrulaması var</string>
+    <string name="signature_status_ambiguous">belirsiz — kesin değil</string>
+    <string name="signature_status_conflict">çelişen ipuçları</string>
+    <string name="signature_detail_section">Sınıflandırma ipucu</string>
+    <string name="signature_detail_unknown_title">Cihaz türü belirlenemedi</string>
+    <string name="signature_detail_unknown_note">Mevcut sterilize gözlem verisinden güvenilir bir tür çıkarılamıyor. Bu bir eksiklik bildirimi değil; kimlik ya da model iddiası yapılmaz.</string>
+    <string name="signature_rule_format">Kural: %1$s (katalog %2$s)</string>
+    <string name="signature_caution">Bu yalnızca olası bir aygıt ailesi ipucudur; cihaz kimliği, model, yön veya mesafe kanıtı değildir.</string>
+    <string name="signature_conflict_format">Çelişen kurallar: %1$s</string>
+    <string name="filter_preset_name_invalid">Ad boş olamaz ve en fazla 40 karakter olabilir.</string>
+    <string name="filter_preset_name_duplicate">Bu adda bir ön ayar zaten var.</string>
+    <string name="dialog_cancel">Vazgeç</string>
+
+    <string name="radar_legend_cluster">Sayı yazılı daire, aynı noktada üst üste binen kaynak sayısını gösterir; üyelerini alttaki listede inceleyebilirsin.</string>
+    <plurals name="a11y_radar_cluster">
+        <item quantity="one">%1$d kaynak üst üste bindi; üyesini aşağıdaki listede inceleyebilirsin.</item>
+        <item quantity="other">%1$d kaynak üst üste bindi; üyelerini aşağıdaki listede inceleyebilirsin.</item>
+    </plurals>
+    <string name="a11y_radar_marker_format">%1$s, %2$s, %3$s</string>
+
+    <string name="timeline_note">Bu zaman tüneli yalnızca bu oturuma aittir; sıralama son görülme saatine göredir. İlk görülme zamanı ayrı tutulmaz; oturum sona erince liste boşalır.</string>
+
+    <!-- Final polish (2026-10-23): dogal Turkce teknik metinler -->
+    <string name="manufacturer_unavailable">Üretici belirlenemedi</string>
+    <string name="manufacturer_local_address_explanation">Yerel olarak atanmış Wi-Fi adresinden güvenilir üretici bilgisi çıkarılamıyor.</string>
+    <string name="manufacturer_code_format">Üretici kodu: %1$s</string>
+    <string name="history_signal_record_note">Sinyal kategorisi kayıt anındaki durumu yansıtır; cihazın şu anda yakın olduğunun kanıtı değildir.</string>
+    <string name="history_delete_one_a11y">%1$s kaydını sil</string>
+    <string name="history_open_detail_a11y">%1$s kaydının ayrıntılarını aç</string>
+
+    <!-- Premium UI/UX V2 (2026-10-23) -->
+    <string name="summary_active_sources">Aktif kaynak: %1$d</string>
+    <string name="summary_live_records">Canlı kayıt: %1$d</string>
+    <string name="summary_none_active">Şu anda etkin gözlem oturumu yok</string>
+    <string name="card_info_expand">Ayrıntı</string>
+    <string name="card_info_collapse">Gizle</string>
+    <string name="settings_summary_recording_on">Açık — bundan sonraki gözlemler yalnızca bu cihazda kaydedilir</string>
+    <string name="settings_summary_recording_off">Kapalı — gözlemler yalnızca canlı oturumda gösterilir</string>
+    <string name="settings_summary_wifi_names_on">Açık — yalnızca görünen ağ adı kaydedilir</string>
+    <string name="settings_summary_wifi_names_off">Kapalı — Wi-Fi gözlemleri adsız kaydedilir</string>
+    <string name="settings_catalog_section">Sınıflandırma</string>
+    <string name="settings_catalog_short">Cihaz türü ve üretici eşlemesini kendi etiketlerinizle genişletin. Kayıtların kendisi değişmez; en fazla 30 giriş.</string>
+    <string name="settings_retention_note">Saklama süresi yalnızca kaydedilmiş geçmişe uygulanır; açık oturum belleğini etkilemez.</string>
+    <string name="settings_destructive_label">Yıkıcı eylem</string>
+    <string name="settings_privacy_what_saved">Ne kaydedilir</string>
+    <string name="settings_privacy_what_not">Ne kaydedilmez</string>
+    <string name="settings_privacy_limits">Arka plan ve sınırlar</string>
+    <string name="settings_privacy_short">Gözlemler varsayılan olarak bellekte tutulur; oturumda silinir. Geçmişe yalnızca siz açarsanız kaydedilir.</string>
+
+    <!-- Grouped live-observation detail sections -->
+    <string name="detail_section_source_time">Kaynak ve zaman</string>
+    <string name="detail_section_signal">Sinyal ve güven</string>
+    <string name="detail_section_hints">Üretici ve tür ipuçları</string>
+    <string name="detail_section_limits">Yorumlama sınırları</string>
+
+    <!-- Optional local history (post-roadmap feature, default OFF) -->
+    <string name="history_title">Gözlem Geçmişi</string>
+    <string name="history_recording_toggle">Gelecekteki gözlemleri kaydet</string>
+    <string name="history_recording_toggle_a11y">Geçmiş kaydı anahtarı: gelecekteki gözlemleri kaydet veya durdur</string>
+    <string name="history_consent_body">Kayıt varsayılan olarak KAPALI\'dır ve yalnızca siz açıkça açarsanız çalışır. Açtıktan sonra yalnızca bundan sonra gördüğünüz gözlemler kaydedilir; daha önceki gözlemler geriye dönük kaydedilmez. Kaydettikleriniz yalnızca bu cihazda saklanır: hiçbir yere yüklenmez, yedeklenmez veya paylaşılmaz. Kaydı kapatmak yeni kayıtları hemen durdurur; kayıtlı geçmişiniz silinmez ve silmek istediğinizde listeden silebilirsiniz.</string>
+    <string name="history_wifi_names_toggle">Wi-Fi ağ adlarını kaydet</string>
+    <string name="history_wifi_names_toggle_a11y">Wi-Fi ağ adlarını kaydetme anahtarı</string>
+    <string name="history_wifi_names_body">Ağ adları bulunduğunuz yeri ima edebileceği için ayrı bir izindir ve varsayılan olarak KAPALI\'dır. Açarsanız yalnızca görünen ad kaydedilir; cihaz adresi (BSSID) hiçbir koşulda kaydedilmez.</string>
+    <string name="history_retention_label">Saklama süresi</string>
+    <string name="history_retention_days">%1$d gün</string>
+    <string name="history_count">Kayıtlı gözlem sayısı: %1$d</string>
+    <string name="history_empty">Kayıtlı gözlem yok. Geçmiş kaydı kapalıyken veya kayıt açıkken yeni bir gözlem görülmedikçe bu liste boş kalır.</string>
+    <string name="history_row_line">%1$s · %2$s</string>
+    <string name="history_unnamed">Adı bilinmiyor</string>
+    <string name="history_open_detail">Ayrıntılar</string>
+    <string name="history_delete_one">Sil</string>
+    <string name="history_clear_all">Tüm geçmişi sil</string>
+    <string name="history_clear_all_a11y">Tüm geçmişi sil düğmesi</string>
+    <string name="history_clear_all_confirm_title">Geçmiş silinsin mi?</string>
+    <string name="history_clear_all_confirm_body">Tüm kayıtlı gözlemler bu cihazdan kalıcı olarak silinir. Devam eden bir gözlem oturumu durmaz.</string>
+    <string name="history_clear_all_confirm_yes">Evet, sil</string>
+    <string name="history_cancel">Vazgeç</string>
+    <string name="history_unknown_name">Adsız kayıt</string>
+    <string name="history_delete_one_confirm_title">Bu kayıt silinsin mi?</string>
+    <string name="history_delete_one_confirm_body">“%1$s” kalıcı olarak silinecek. Bu işlem geri alınamaz; cihaz kimliği veya konum etkilenmez.</string>
+    <string name="history_dropped_notice">Depodaki bozuk bazı kayıtlar okunamadı ve güvenli biçimde yok sayıldı. Diğer kayıtlar sağlamdır.</string>
+    <string name="history_failed_closed_notice">Geçmiş dosyası okunamadığı için içerik gizlilik gereği tamamen boşaltıldı. Kayıt ayarlarınız güvenli varsayılanlara döndürüldü.</string>
+    <string name="history_notice_dismiss">Anladım</string>
+    <string name="history_detail_title">Geçmiş Ayrıntıları</string>
+    <string name="history_detail_missing">Bu kayıt artık mevcut değil (silinmiş olabilir).</string>
+    <string name="history_detail_radio">Kaynak</string>
+    <string name="history_detail_name">Görünen ad</string>
+    <string name="history_detail_saved_at">Kaydedilme zamanı</string>
+    <string name="history_detail_observed_at">Gözlenme zamanı</string>
+    <string name="history_detail_manufacturer">Üretici ipucu</string>
+    <string name="history_detail_type">Tür ipucu</string>
+    <string name="history_detail_signal">Sinyal kategorisi</string>
+    <string name="history_detail_freshness">Kayıt anındaki tazelik</string>
+    <string name="history_detail_age">Kayıt anındaki yaş</string>
+    <string name="history_detail_age_unknown">Bilinmiyor</string>
+    <string name="history_privacy_note">Bu kayıt cihazınızın dışına hiç çıkmaz. Silme, oturum veya izin durumunu hiçbir şekilde etkilemez.</string>
+    <string name="history_age_less_than_minute">1 dakikadan az</string>
+    <plurals name="history_age_minutes">
+        <item quantity="one">%1$d dakika</item>
+        <item quantity="other">%1$d dakika</item>
+    </plurals>
+    <plurals name="history_age_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <plurals name="history_age_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="history_age_over_30_days">30 günden fazla</string>
+    <string name="history_age_approximate_format">yaklaşık %1$s</string>
+
+    <!-- Titles / scope honesty -->
+    <string name="control_title">Radyo Gözlemi</string>
+    <string name="scope_note">Bu bir radyo gözlem aracıdır; izleme, cihaz kimliği veya kesin mesafe ölçümü değildir.</string>
+    <string name="ble_card_title">Bluetooth gözlemi</string>
+    <string name="wifi_card_title">Wi-Fi gözlemi</string>
+    <string name="ble_bounded_note">Kullanıcı tarafından başlatılan, süresi sınırlandırılmış bir Bluetooth taramasıdır; süre dolunca kendiliğinden durur.</string>
+
+    <!-- Status labels (RadioSessionUiStatus) -->
+    <string name="status_idle">Etkin değil</string>
+    <string name="status_checking">Kontrol ediliyor…</string>
+    <string name="status_permission_required">İzin gerekli</string>
+    <string name="status_blocked">Kullanılamıyor</string>
+    <string name="status_observing">Gözlemliyor</string>
+    <string name="status_stopping">Durduruluyor…</string>
+    <string name="status_stopped">Durdu</string>
+    <string name="status_timed_out">Süre doldu</string>
+    <string name="status_error">Hata</string>
+
+    <!-- Issue labels (SessionIssueKey) -->
+    <string name="issue_bluetooth_off">Bluetooth kapalı</string>
+    <string name="issue_wifi_off">Wi-Fi kapalı</string>
+    <string name="issue_location_services_off">Konum servisleri kapalı</string>
+    <string name="issue_permission_denied">İzin verilmedi</string>
+    <string name="issue_approximate_only">Yalnızca yaklaşık konum verildi (hassas konum gerekli)</string>
+    <string name="issue_security_exception">Güvenlik nedeniyle tarama engellendi</string>
+    <string name="issue_scan_throttled">Sistem taramayı geçici olarak sınırladı</string>
+    <string name="issue_hardware_unsupported">Bu cihaz gerekli donanımı desteklemiyor</string>
+    <string name="issue_foreground_lost">Ekrandan ayrıldığınız için durduruldu</string>
+    <string name="issue_not_eligible">Şu anda başlatılamadı. Uygulama ekranda etkinken Başlat düğmesine tekrar dokunun.</string>
+    <string name="issue_internal_error">Beklenmeyen bir hata oluştu</string>
+
+    <!-- Summary / session bound (from authoritative state only) -->
+    <string name="session_limit_format">Oturum sınırı: %1$d sn</string>
+
+    <!-- Accessibility (action + radio name together, per ux-spec section 5) -->
+    <string name="a11y_start_button_format">%1$s, %2$s, %3$s, düğme</string>
+    <string name="a11y_stop_button_format">%1$s, %2$s, %3$s, düğme</string>
+    <string name="a11y_status_format">Durum: %1$s</string>
+    <string name="radio_name_ble">Bluetooth gözlemi</string>
+    <string name="radio_name_wifi">Wi-Fi gözlemi</string>
+    <plurals name="observation_count">
+        <!-- Turkish has a single numeric form; "other" covers every count. -->
+        <item quantity="other">Bu oturumda: %1$d kayıt</item>
+    </plurals>
+    <!-- Phase 3.6: feed and detail -->
+    <string name="feed_title">Gözlemler</string>
+    <string name="feed_back">Geri</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_bluetooth">Bluetooth</string>
+    <string name="filter_wifi">Wi-Fi</string>
+    <string name="feed_empty_no_session">Bu oturumda gösterilecek gözlem yok; etkin bir gözlem oturumu da yok. Bu, yakında cihaz olmadığını kanıtlamaz.</string>
+    <string name="feed_empty_filter">Bu filtrede gösterilecek gözlem yok. Bu, yakında cihaz olmadığını kanıtlamaz.</string>
+    <string name="row_unnamed">Adı bilinmiyor</string>
+    <string name="source_ble">Bluetooth</string>
+    <string name="source_wifi">Wi-Fi</string>
+    <string name="freshness_fresh">Taze</string>
+    <string name="freshness_stale">Eski</string>
+    <string name="freshness_unknown">Tazelik bilinmiyor</string>
+    <string name="confidence_unknown">Bilinmiyor</string>
+    <string name="confidence_possible">Olası</string>
+    <string name="confidence_candidate">Aday biçim</string>
+    <string name="confidence_validated_format">Doğrulanmış biçim</string>
+    <string name="signal_immediate">Çok yakın</string>
+    <string name="signal_near">Yakın</string>
+    <string name="signal_far">Uzak</string>
+    <string name="signal_unavailable">Sinyal bilgisi yok</string>
+    <string name="signal_qualitative_note">Sinyal kategorisi kaba bir radyo ipucudur, kesin mesafe değildir.</string>
+    <string name="confidence_caution">Sinyal düzenine göre olası cihaz ailesi; kimlik doğrulanmadı.</string>
+    <string name="last_seen_format">Son görülme: %1$s</string>
+    <string name="detail_title">Gözlem ayrıntısı</string>
+    <string name="detail_unavailable">Bu gözlem artık mevcut değil; oturum sona erdi, kayıt süresi doldu ya da değişti. Geri dönebilirsiniz.</string>
+    <string name="detail_field_source">Kaynak</string>
+    <string name="detail_field_manufacturer">Üretici ipucu</string>
+    <string name="detail_field_type">Tür ipucu</string>
+    <string name="detail_field_confidence">Güven düzeyi</string>
+    <string name="detail_field_signal">Sinyal kategorisi</string>
+    <string name="detail_field_freshness">Tazelik</string>
+    <string name="detail_field_locally_administered">Yerel olarak atanmış adres</string>
+    <string name="detail_field_last_seen">Son görülme</string>
+    <string name="detail_field_row_label">Oturum kaydı (yalnızca bu oturumda geçerli)</string>
+    <string name="value_yes">Evet</string>
+    <string name="value_no">Hayır</string>
+    <string name="value_not_available">Bilinmiyor</string>
+    <string name="a11y_row_format">%1$s, %2$s, tazelik: %3$s, düğme</string>
+    <!-- Phase 3.7: recovery, status and honest actions -->
+    <string name="recovery_permission_needs_setting">Gözlem için gereken izin verilmiyor. İzin ayarlarını açabilirsiniz; izin verdikten sonra gözlemi Başlat ile yeniden başlatmanız gerekir.</string>
+    <string name="recovery_approximate_only_needs_setting">Yalnızca yaklaşık konum verilmiş. Bu gözlem özelliği hassas konum gerektirir; izin ayarlarından değiştirebilirsiniz.</string>
+    <string name="recovery_location_services_need_setting">Konum servisleri kapalı. Sistem konum ayarlarını açabilirsiniz; uygulama bunu sizin adınıza değiştirmez.</string>
+    <string name="recovery_radio_off_recheck">Radyo kapalı görünüyor. Sistemden açtıktan sonra yeniden kontrol edebilirsiniz.</string>
+    <string name="recovery_system_limit_recheck">Sistem durumu değişmiş olabilir; yeniden kontrol edebilirsiniz. Bu bir tarama başlatmaz.</string>
+    <string name="action_open_permission_settings">İzin ayarlarını aç</string>
+    <string name="action_open_location_settings">Konum ayarlarını aç</string>
+    <string name="action_recheck">Yeniden kontrol et</string>
+    <string name="a11y_recovery_action_format">Kurtarma eylemi: %1$s, %2$s, düğme</string>
+</resources>
+

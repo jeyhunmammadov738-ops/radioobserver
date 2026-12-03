@@ -16,9 +16,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.radioobserver.R
 import com.example.radioobserver.diag.FieldDiagnostics
 
 /**
@@ -51,7 +53,11 @@ fun FieldDiagnosticsPanel(
         Column {
             TextButton(onClick = { expanded = !expanded }) {
                 Text(
-                    text = if (expanded) "Tanılama ▾" else "Tanılama ▸ (${FieldDiagnostics.BUILD_MARKER})",
+                    text = if (expanded) {
+                        stringResource(R.string.diag_panel_expanded)
+                    } else {
+                        stringResource(R.string.diag_panel_collapsed_format, FieldDiagnostics.BUILD_MARKER)
+                    },
                     fontFamily = FontFamily.Monospace,
                     fontSize = 11.sp,
                 )
@@ -64,15 +70,17 @@ fun FieldDiagnosticsPanel(
                         .verticalScroll(rememberScrollState()),
                 ) {
                     Text(
-                        text = "${FieldDiagnostics.BUILD_MARKER} — DEBUG ONLY — gözlem sonucu değildir",
+                        text = stringResource(R.string.diag_panel_banner_format, FieldDiagnostics.BUILD_MARKER),
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
                         color = MaterialTheme.colorScheme.error,
                     )
                     Text(
-                        text = "Yaşam döngüsü: ön plan uygunluğu (orkestratör)=" +
-                            orchestratorEligible +
-                            (sourceEligible?.let { " | kaynak=$it" } ?: " | kaynak=bilinmiyor"),
+                        text = stringResource(
+                            R.string.diag_panel_lifecycle_format,
+                            orchestratorEligible.toString(),
+                            sourceEligible?.toString() ?: stringResource(R.string.diag_panel_source_unknown),
+                        ),
                         fontFamily = FontFamily.Monospace,
                         fontSize = 11.sp,
                     )

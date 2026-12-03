@@ -44,9 +44,9 @@ import com.example.radioobserver.core.radio.signature.UserSignatureRule
 import com.example.radioobserver.core.radio.signature.UserRuleError
 
 /**
- * WORKSTREAM 03B — "Sınıflandırma kataloğu" management screen.
+ * WORKSTREAM 03B — "Classification catalog" management screen.
  *
- * Design constraints honored: NO fifth bottom tab (reached from Ayarlar); built-in
+ * Design constraints honored: NO fifth bottom tab (reached from Settings); built-in
  * rules are shown READ-ONLY and can never be edited or deleted here; user rules are
  * bounded (<= 30), categorical-only, with enable/disable, edit, delete-with-
  * confirmation, honest validation errors and the explicit identity caution. Pure

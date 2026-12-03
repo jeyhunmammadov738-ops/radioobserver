@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -55,14 +56,14 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * PREMIUM UI/UX V2 Geçmiş (post-roadmap, 2026-10-23).
+ * PREMIUM UI/UX V2 History (post-roadmap, 2026-10-23).
  * Defects fixed vs. the previous build: oversized history cards with large blank
  * areas and disproportionate actions → compact one-line-density rows with a clear
- * two-action footer (Ayrıntılar / Sil, both 48dp targets; row tap can NEVER delete).
+ * two-action footer (Details / Delete, both 48dp targets; row tap can NEVER delete).
  * The history detail now uses the SAME shared card/CompactInfoRow design language as
  * the live detail — the inconsistent near-black rectangular sub-panels are gone —
  * and the raw millisecond record age is shown as honest, human-readable Turkish
- * ("yaklaşık 47 dakika"), clearly labeled as the age AT RECORDING TIME.
+ * ("about 47 minutes"), clearly labeled as the age AT RECORDING TIME.
  * Behavior UNCHANGED: browsing only; single delete and confirmed Clear All keep the
  * existing controller/store behavior; deleting history never touches live sessions;
  * saved records are never presented as currently broadcasting devices.
@@ -88,7 +89,7 @@ fun HistoryScreen(
     onOpenSettings: () -> Unit,
     // WORKSTREAM 06: explicit export entry (reads saved data only).
     onOpenReport: () -> Unit,
-    // WORKSTREAM 05: analytical groups entry (Geçmiş area; no fifth tab).
+    // WORKSTREAM 05: analytical groups entry (History area; no fifth tab).
     onOpenGroups: () -> Unit = {},
 ) {
     var clearAllConfirm by remember { mutableStateOf(false) }
@@ -162,7 +163,7 @@ fun HistoryScreen(
                 }
             }.filter { !favoritesOnly || state.annotations[it.id]?.favorite == true }
             if (visible.isEmpty()) {
-                // Honest empty state + a contextual pointer to the preferences in Ayarlar.
+                // Honest empty state + a contextual pointer to the preferences in Settings.
                 EmptyState(stringResource(R.string.history_empty))
                 if (!state.consent.recordingEnabled) {
                     TextButton(
@@ -294,7 +295,7 @@ private fun HistoryNoticeCard(text: String, onDismiss: () -> Unit) {
 /**
  * Compact history row: source icon, safe name, source + timestamp meta line, and a
  * clear two-action footer. Deleting requires the EXPLICIT Sil button (48dp) — a row
- * tap can never delete; Ayrıntılar opens the SAME sanitized detail path.
+ * tap can never delete; Details opens the SAME sanitized detail path.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -488,13 +489,13 @@ fun HistoryDetailScreen(
                     )
                     CompactInfoRow(
                         stringResource(R.string.history_detail_age),
-                        // Kayıt ANINDAKİ yaş — mevcut geçen süre değil; ham milisaniye
-                        // yerine dürüst insan-dostu biçim ("yaklaşık 47 dakika").
-                        record.ageMs?.let { HistoryAgeFormat.formatApproximate(it) }
+                        // Age AT RECORDING TIME, not elapsed time now; an honest
+                        // human-friendly form instead of raw milliseconds ("about 47 minutes").
+                        record.ageMs?.let { historyAgeText(HistoryAgeFormat.bucket(it)) }
                             ?: stringResource(R.string.history_detail_age_unknown),
                     )
-                    // FINAL POLISH: sinyal kategorisi KABA bir ipucudur ve kayıt
-                    // anına aittir; şu anki yakınlık kanıtı değildir.
+                    // FINAL POLISH: the signal category is a COARSE hint and belongs to
+                    // the recording moment; it is not proof of present proximity.
                     Text(stringResource(R.string.signal_qualitative_note), style = MaterialTheme.typography.bodySmall)
                     Text(stringResource(R.string.history_signal_record_note), style = MaterialTheme.typography.bodySmall)
                 }
@@ -693,4 +694,17 @@ private fun HistoryAnnotationCard(
             }
         }
     }
+}
+
+/** Localized text for a locale-neutral [HistoryAgeFormat.HistoryAge] bucket. */
+@Composable
+private fun historyAgeText(age: HistoryAgeFormat.HistoryAge): String {
+    val core = when (age.unit) {
+        HistoryAgeFormat.Unit.LESS_THAN_MINUTE -> stringResource(R.string.history_age_less_than_minute)
+        HistoryAgeFormat.Unit.MINUTES -> pluralStringResource(R.plurals.history_age_minutes, age.count, age.count)
+        HistoryAgeFormat.Unit.HOURS -> pluralStringResource(R.plurals.history_age_hours, age.count, age.count)
+        HistoryAgeFormat.Unit.DAYS -> pluralStringResource(R.plurals.history_age_days, age.count, age.count)
+        HistoryAgeFormat.Unit.OVER_30_DAYS -> stringResource(R.string.history_age_over_30_days)
+    }
+    return if (age.approximate) stringResource(R.string.history_age_approximate_format, core) else core
 }

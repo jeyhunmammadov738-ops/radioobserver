@@ -6,9 +6,9 @@ import java.util.Locale
 
 /**
  * MICRO-POLISH (2026-10-23): pure, host-tested clock-time presentation shared by the
- * live feed row and the live detail. The detail's "Son görülme" VALUE must be the bare
+ * live feed row and the live detail. The detail's "Last seen" VALUE must be the bare
  * authoritative time (the label already carries the meaning) — never a duplicated
- * "Son görülme: HH:mm:ss" prefix. The epoch value always comes from the sanitized
+ * "Last seen: HH:mm:ss" prefix. The epoch value always comes from the sanitized
  * pipeline; nothing here invents or rewrites timestamps.
  */
 object DetailTime {

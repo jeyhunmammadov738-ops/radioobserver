@@ -40,7 +40,7 @@ import com.example.radioobserver.ui.components.SectionHeader
 import com.example.radioobserver.ui.components.Spacing
 
 /**
- * PREMIUM UI/UX V2 Ayarlar (post-roadmap, 2026-10-23).
+ * PREMIUM UI/UX V2 Settings (post-roadmap, 2026-10-23).
  * Defects fixed vs. the previous build: long consent/privacy paragraphs overpowering
  * the controls → GROUPED preferences with real hierarchy. Each toggle carries a short
  * truthful summary line; the full consent/privacy text stays one tap away in
@@ -83,7 +83,7 @@ fun SettingsScreen(
             .padding(Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        // ---- Geçmiş kaydı: toggle + short summary; full consent one tap away ----
+        // ---- History recording: toggle + short summary; full consent one tap away ----
         SettingsGroup(R.string.settings_history_section) {
             ToggleRow(
                 label = stringResource(R.string.history_recording_toggle),
@@ -150,7 +150,7 @@ fun SettingsScreen(
             }
         }
 
-        // ---- Sınıflandırma: catalog entry with a truthful description ----
+        // ---- Classification: catalog entry with a truthful description ----
         SettingsGroup(R.string.settings_catalog_section) {
             Text(
                 text = stringResource(R.string.settings_catalog_short),
@@ -167,7 +167,7 @@ fun SettingsScreen(
             }
         }
 
-        // ---- Gizlilik ve çalışma şekli: short line + expandable full copy ----
+        // ---- Privacy and how it works: short line + expandable full copy ----
         SettingsGroup(R.string.settings_privacy_section) {
             Text(
                 text = stringResource(R.string.settings_privacy_short),
@@ -203,7 +203,7 @@ fun SettingsScreen(
             )
         }
 
-        // ---- Uygulama hakkında: version label hosts the DEBUG-only unlock ----
+        // ---- About: version label hosts the DEBUG-only unlock ----
         SettingsGroup(R.string.settings_about_section) {
             // The version label itself is the tappable target: SEVEN intentional
             // taps unlock the developer section (no visible hint — deliberate

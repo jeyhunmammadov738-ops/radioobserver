@@ -21,7 +21,7 @@ object LiveFilter {
      * semantics; different categories combine with AND. An EMPTY selection means
      * UNRESTRICTED for that category (never "match nothing").
      *
-     * Source filtering stays in the established Tümü/Bluetooth/Wi-Fi chips
+     * Source filtering stays in the established All/Bluetooth/Wi-Fi chips
      * ([ObservationFeedProjection.FeedFilter]) — the single, primary source control;
      * presets may restore it but the advanced panel does not duplicate it.
      *
@@ -48,7 +48,7 @@ object LiveFilter {
 
     /**
      * THE single shared projection boundary for ALL THREE live views: the exact same
-     * eligible membership feeds Liste, Radar and Zaman tüneli. Order stays the
+     * eligible membership feeds Liste, Radar and Timeline. Order stays the
      * pipeline's authoritative newest-first (filtering never reorders).
      *
      * [query] is the TEMPORARY text search: sanitized display names only, Turkish
@@ -102,8 +102,8 @@ object LiveFilter {
     }
 
     /**
-     * Minimal deterministic Turkish fold: İ/I/ı all fold to 'i' so "ISPARTA",
-     * "ısparta" and "İsparta" match each other; everything else uses the standard
+     * Minimal deterministic Turkish fold: dotted/dotless I variants all fold to 'i' so "ISPARTA",
+     * "\u0131sparta" and "\u0130sparta" match each other; everything else uses the standard
      * per-character lowercase. Locale-independent (no Locale parameter — stable on
      * every host and device, JVM-testable).
      */
@@ -111,7 +111,7 @@ object LiveFilter {
         for (c in s) {
             append(
                 when (c) {
-                    'İ', 'I', 'ı' -> 'i'
+                    '\u0130', 'I', '\u0131' -> 'i'
                     else -> c.lowercaseChar()
                 },
             )

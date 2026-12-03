@@ -8,7 +8,7 @@ import java.util.Locale
 
 /**
  * MICRO-POLISH (2026-10-23): the live detail previously rendered the pair
- * "Son görülme" / "Son görülme: 20:45:23" — a duplicated label inside the value.
+ * "Last seen" / "Last seen: 20:45:23" — a duplicated label inside the value.
  * [DetailTime.plainClockText] is the pure, host-tested presentation of the bare
  * authoritative pipeline timestamp (no label prefix, no invented time).
  */
@@ -17,8 +17,8 @@ class DetailTimeTest {
     @Test
     fun `value contains ONLY the clock time, never a duplicated label prefix`() {
         val value = DetailTime.plainClockText(1_761_200_000_000L)
-        assertFalse(value.contains("Son görülme"))
-        assertFalse(value.contains("görülme"))
+        assertFalse(value.contains("Last seen"))
+        assertFalse(value.contains("seen"))
     }
 
     @Test

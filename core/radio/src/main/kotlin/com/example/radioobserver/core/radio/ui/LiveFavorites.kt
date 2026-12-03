@@ -38,7 +38,7 @@ object LiveFavorites {
      * Favorites-only DERIVATION for the Liste view (a read-only filter — the
      * authoritative observation list is never mutated). The same shared projection
      * boundary feeds the rows in; this only restricts the display. Radar and Zaman
-     * tüneli keep their unchanged membership.
+     * timeline keep their unchanged membership.
      */
     fun rowsFor(rows: List<ObservationRowUi>, ids: Set<String>): List<ObservationRowUi> =
         if (ids.isEmpty()) emptyList() else rows.filter { it.rowId in ids }

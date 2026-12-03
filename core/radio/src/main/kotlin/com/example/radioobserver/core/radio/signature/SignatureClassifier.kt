@@ -186,7 +186,7 @@ enum class SignatureHintStatus {
 
 /**
  * An UNVERIFIED, user-defined classification suggestion (WS03B). Displayed with the
- * explicit provenance label "Kullanıcı tanımlı ipucu — doğrulanmamış"; never merged
+ * explicit provenance label "User-defined hint, unverified"; never merged
  * into the built-in verdict, never presented as verified identity.
  */
 data class SignatureUserSuggestion(
